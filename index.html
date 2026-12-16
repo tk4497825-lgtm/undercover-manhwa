@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undercover Manhwa</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #090812;
+      color: #eee5ff;
+      font-family: Arial, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    main {
+      width: 100%;
+      max-width: 550px;
+      background: #171225;
+      border: 1px solid #67458c;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+    }
+    h1 { color: #c69aff; }
+    button {
+      background: #7543a6;
+      color: white;
+      border: 0;
+      border-radius: 10px;
+      padding: 13px 22px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    #status { color: #c7b6dc; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>UNDERCOVER MANHWA</h1>
+    <p>Dark Fantasy Edition</p>
+    <p id="status">Connexion à Supabase...</p>
+    <button onclick="location.reload()">Réessayer</button>
+  </main>
+
+  <script type="module">
+    import { createClient } from
+      'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'NEXT_PUBLIC_SUPABASE_URL=https://ejmoiedkbtkqldtxkwbo.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_ByZDr70_qsFj6BOEf1UGFg_qfrWMGnb';
+    const SUPABASE_KEY = 'sb_publishable_ByZDr70_qsFj6BOEf1UGFg_qfrWMGnb';
+
+    const status = document.getElementById('status');
+
+    const supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    async function testConnection() {
+      const { error } = await supabase
+        .from('rooms')
+        .select('id')
+        .limit(1);
+
+      if (error) {
+        status.textContent =
+          'Erreur de connexion : ' + error.message;
+      } else {
+        status.textContent =
+          'Connexion Supabase réussie !';
+      }
+    }
+
+    testConnection();
+  </script>
+</body>
+</html>
