@@ -61,22 +61,44 @@
       SUPABASE_KEY
     );
 
-    async function testConnection() {
-      const { error } = await supabase
-        .from('rooms')
-        .select('id')
-        .limit(1);
+    
+async function testConnection() {
+  try {
+    status.textContent = 'Connexion à Supabase...';
 
-      if (error) {
-        status.textContent =
-          'Erreur de connexion : ' + error.message;
-      } else {
-        status.textContent =
-          'Connexion Supabase réussie !';
-      }
+    // Vérifier si une session existe déjà
+    const { data: sessionData, error: sessionError } =
+      await supabase.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    // Créer une session anonyme si nécessaire
+    if (!sessionData.session) {
+      const { error: authError } =
+        await supabase.auth.signInAnonymously();
+
+      if (authError) throw authError;
     }
 
-    testConnection();
+    status.textContent = 'Vérification des salons...';
+
+    // Tester la lecture de la table rooms
+    const { error } = await supabase
+      .from('rooms')
+      .select('id')
+      .limit(1);
+
+    if (error) throw error;
+
+    status.textContent = 'Connexion Supabase réussie !';
+  } catch (error) {
+    status.textContent = 'Erreur de connexion : ' + error.message;
+    console.error(error);
+  }
+}
+
+testConnection();
+
   </script>
 </body>
 </html>
