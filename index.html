@@ -2,215 +2,322 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Undercover Manhwa</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undercover Manhwa</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      font-family: Arial, sans-serif;
-      color: #f4efff;
-      background:
-        radial-gradient(ellipse at 50% 35%, #321451 0%, transparent 55%),
-        linear-gradient(135deg, #080610, #140b20 55%, #080610);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 25px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 850px;
-      text-align: center;
-    }
-
-    .symbol {
-      font-size: 55px;
-      color: #bd75ff;
-      margin-bottom: 20px;
-      text-shadow: 0 0 25px #a43cff;
-    }
-
-    h1 {
-      font-size: clamp(35px, 7vw, 65px);
-      letter-spacing: 5px;
-      font-weight: 900;
-      text-shadow: 0 0 25px #9b42e8;
-    }
-
-    .subtitle {
-      margin-top: 15px;
-      color: #c9a9e8;
-      letter-spacing: 4px;
-      font-size: 13px;
-      text-transform: uppercase;
-    }
-
-    .line {
-      width: 110px;
-      height: 3px;
-      background: #a64aff;
-      margin: 30px auto;
-      box-shadow: 0 0 15px #a64aff;
-    }
-
-    .description {
-      color: #c5b8d2;
-      line-height: 1.7;
-      margin: 0 auto 40px;
-      max-width: 550px;
-    }
-
-    .buttons {
-      display: flex;
-      justify-content: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    button {
-      min-width: 220px;
-      padding: 18px 25px;
-      border: 1px solid #a64aff;
-      border-radius: 8px;
-      background: #241035;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: 0.25s;
-    }
-
-    button:hover {
-      background: #6426a0;
-      box-shadow: 0 0 25px #963be8;
-      transform: translateY(-3px);
-    }
-
-    .status {
-      margin-top: 55px;
-      color: #aaa0b7;
-      font-size: 13px;
-    }
-
-    .status span {
-      color: #d3a2ff;
-    }
-
-    #message {
-      margin-top: 25px;
-      min-height: 25px;
-      color: #d7b4ff;
-    }
-
-    footer {
-      margin-top: 65px;
-      color: #71647e;
-      font-size: 12px;
-      letter-spacing: 2px;
-    }
-  </style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  font-family:Arial,sans-serif;
+  color:#f4efff;
+  background:radial-gradient(ellipse at top,#321451,transparent 60%),#090611;
+  padding:25px;
+}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  max-width:1050px;margin:0 auto 65px;
+}
+.logo{font-weight:900;letter-spacing:2px;color:#d4a3ff}
+button,select,input{
+  font:inherit;
+}
+button{
+  cursor:pointer;border:1px solid #a64aff;border-radius:8px;
+  padding:13px 20px;color:white;background:#29143d;
+  transition:.2s;
+}
+button:hover{background:#633096;box-shadow:0 0 16px #873bd0}
+.settings{padding:10px 14px}
+main{max-width:750px;margin:auto;text-align:center}
+h1{font-size:clamp(35px,7vw,60px);letter-spacing:4px}
+h2{font-size:28px;margin-bottom:12px}
+.subtitle{color:#c6a4e5;letter-spacing:3px;margin:15px 0 35px}
+.description{color:#c7bbd2;line-height:1.7;margin-bottom:35px}
+.panel{
+  background:#160e21;border:1px solid #573174;
+  border-radius:14px;padding:25px;margin:20px 0;text-align:left;
+  box-shadow:0 8px 35px #0005;
+}
+.panel h3{color:#d9b4ff;margin-bottom:18px}
+.field{margin:18px 0}
+label{display:block;color:#d7c6e7;margin-bottom:9px}
+input,select{
+  width:100%;padding:13px;border-radius:7px;
+  border:1px solid #65427e;background:#0d0915;color:white;
+}
+.player-row{display:flex;gap:10px;margin:10px 0}
+.player-row input{flex:1}
+.remove{padding:10px 14px;border-color:#873d55;background:#351322}
+.add{width:100%;margin-top:10px}
+.primary{background:#672ba0;width:100%;margin-top:15px}
+.secondary{background:transparent;border-color:#6b587a}
+.choice{display:flex;align-items:center;gap:10px;margin:13px 0}
+.choice input{width:auto;accent-color:#a64aff}
+.choice label{margin:0}
+.note{font-size:13px;color:#a99bb6;line-height:1.6;margin-top:12px}
+.hidden{display:none!important}
+#message{color:#ffaaaa;margin-top:12px;min-height:20px}
+.status{color:#a99bb6;text-align:center;margin-top:35px;font-size:13px}
+footer{text-align:center;color:#70617e;margin-top:65px;font-size:12px}
+@media(max-width:500px){
+  body{padding:16px}
+  header{margin-bottom:45px}
+  .panel{padding:18px}
+  .player-row{gap:6px}
+}
+</style>
 </head>
 
 <body>
-  <main class="container">
 
-    <div class="symbol">✦</div>
+<header>
+  <div class="logo">✦ UNDERCOVER MANHWA</div>
+  <button class="settings" onclick="openSettings()">⚙ Paramètres</button>
+</header>
 
-    <h1>UNDERCOVER</h1>
-    <h1>MANHWA</h1>
+<main>
 
-    <p class="subtitle">Dark Fantasy Edition</p>
+<section id="home">
+  <h1>UNDERCOVER<br>MANHWA</h1>
+  <p class="subtitle">DARK FANTASY EDITION</p>
+  <p class="description">
+    Plonge dans l'univers des manhwas.
+    Découvre ton personnage, protège ton identité
+    et démasque les imposteurs.
+  </p>
+  <button class="primary" onclick="showLocal()">⚔ JOUER EN LOCAL</button>
+  <button class="primary" onclick="showOnline()">✧ JOUER EN LIGNE</button>
+</section>
 
-    <div class="line"></div>
+<section id="local" class="hidden">
+  <h2>PARTIE LOCALE</h2>
+  <p class="description">Configure ta partie avant de commencer.</p>
 
+  <div class="panel">
+    <h3>01 — Joueurs</h3>
+    <div id="players"></div>
+    <button class="add" onclick="addPlayer()">＋ Ajouter un joueur</button>
+    <p class="note">Minimum 3 joueurs pour commencer une partie.</p>
+  </div>
+
+  <div class="panel">
+    <h3>02 — Univers des manhwas</h3>
+
+    <div class="choice">
+      <input type="radio" name="universe" id="specific" value="specific" checked onchange="toggleUniverse()">
+      <label for="specific">Choisir un manhwa précis</label>
+    </div>
+
+    <div id="universeSelect" class="field">
+      <label for="universeName">Manhwa sélectionné</label>
+      <select id="universeName">
+        <option value="Lookism">Lookism</option>
+        <option value="Solo Leveling">Solo Leveling</option>
+        <option value="The Beginning After the End">The Beginning After the End</option>
+        <option value="Tower of God">Tower of God</option>
+        <option value="Autre">Autre (à ajouter ultérieurement)</option>
+      </select>
+    </div>
+
+    <div class="choice">
+      <input type="radio" name="universe" id="random" value="random" onchange="toggleUniverse()">
+      <label for="random">Un univers aléatoire à chaque manche</label>
+    </div>
+
+    <div class="choice">
+      <input type="radio" name="universe" id="mixed" value="mixed" onchange="toggleUniverse()">
+      <label for="mixed">Tous les manhwas mélangés</label>
+    </div>
+    <p class="note">Le nom du manhwa d'origine sera affiché avec le personnage.</p>
+  </div>
+
+  <div class="panel">
+    <h3>03 — Rôles</h3>
+    <div class="choice">
+      <input type="checkbox" id="mrWhite">
+      <label for="mrWhite">Activer le rôle Mr White</label>
+    </div>
+    <p class="note">Si cette option est désactivée, seuls les Civils et les Undercover seront distribués.</p>
+  </div>
+
+  <p id="message"></p>
+  <button class="primary" onclick="saveLocalSetup()">CONTINUER</button>
+  <button class="secondary" style="width:100%;margin-top:12px" onclick="goHome()">Retour à l'accueil</button>
+</section>
+
+<section id="summary" class="hidden">
+  <h2>CONFIGURATION VALIDÉE</h2>
+  <div class="panel" id="summaryContent"></div>
+  <p class="description">
+    La configuration est prête. La prochaine étape sera la distribution
+    privée des rôles et la découverte des mots.
+  </p>
+  <button class="primary" onclick="showLocal()">Modifier la configuration</button>
+  <button class="secondary" style="width:100%;margin-top:12px" onclick="goHome()">Retour à l'accueil</button>
+</section>
+
+<section id="online" class="hidden">
+  <h2>MODE EN LIGNE</h2>
+  <p class="description">Le mode en ligne sera développé dans une prochaine étape.</p>
+  <button class="secondary" onclick="goHome()">Retour à l'accueil</button>
+</section>
+
+<section id="settingsScreen" class="hidden">
+  <h2>PARAMÈTRES</h2>
+  <div class="panel">
+    <h3>Paramètres de la partie</h3>
     <p class="description">
-      Plonge dans l'univers des manhwas.
-      Découvre ton personnage, protège ton identité
-      et démasque les imposteurs parmi les joueurs.
+      La fonction permettant de revoir ton propre mot sera disponible
+      pendant une manche, dans les deux modes de jeu.
     </p>
+    <p class="note">Elle ne montrera jamais les mots des autres joueurs.</p>
+  </div>
+  <button class="secondary" onclick="closeSettings()">Retour</button>
+</section>
 
-    <div class="buttons">
-      <button onclick="selectMode('local')">
-        ⚔ JOUER EN LOCAL
-      </button>
+</main>
 
-      <button onclick="selectMode('online')">
-        ✧ JOUER EN LIGNE
-      </button>
-    </div>
+<div class="status">
+  Connexion Supabase : <span id="connection">Vérification...</span>
+</div>
 
-    <p id="message"></p>
+<footer>UNDERCOVER MANHWA · DARK FANTASY</footer>
 
-    <div class="status">
-      Connexion au serveur :
-      <span id="connection">Vérification...</span>
-    </div>
+<script type="module">
+import { createClient } from
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-    <footer>
-      UNDERCOVER MANHWA · DARK FANTASY
-    </footer>
+// Remets ici tes deux valeurs Supabase actuelles.
+const SUPABASE_URL = "https://ejmoiedkbtkqldtxkwbo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ByZDr70_qsFj6B0EF1UGFg_qfrwMGnb";
 
-  </main>
+const supabase = createClient(SUPABASE_URL,SUPABASE_KEY);
 
-  <script type="module">
-    import { createClient } from
-      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
-    // Remplace ces deux valeurs par celles de ton ancien fichier.
-    const SUPABASE_URL = "https://ejmoiedkbtkqldtxkwbo.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_ByZDr70_qsFj6B0EF1UGFg_qfrwMGn";
-
-    const supabase = createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
-
-    async function connectSupabase() {
-      const connection = document.getElementById("connection");
-
-      try {
-        const { data: sessionData } =
-          await supabase.auth.getSession();
-
-        if (!sessionData.session) {
-          const { error } =
-            await supabase.auth.signInAnonymously();
-
-          if (error) throw error;
-        }
-
-        connection.textContent = "Connecté ✓";
-        connection.style.color = "#8df5b0";
-
-      } catch (error) {
-        console.error("Erreur Supabase :", error);
-        connection.textContent = "Connexion impossible";
-        connection.style.color = "#ff7777";
-      }
+async function connectSupabase(){
+  const status=document.getElementById("connection");
+  try{
+    const {data}=await supabase.auth.getSession();
+    if(!data.session){
+      const {error}=await supabase.auth.signInAnonymously();
+      if(error) throw error;
     }
+    status.textContent="Connecté ✓";
+    status.style.color="#8df5b0";
+  }catch(error){
+    console.error(error);
+    status.textContent="Connexion impossible";
+    status.style.color="#ff7777";
+  }
+}
+connectSupabase();
 
-    window.selectMode = function(mode) {
-      const message = document.getElementById("message");
+let playerCount=0;
+let previousScreen="home";
 
-      if (mode === "local") {
-        message.textContent =
-          "Mode local sélectionné. Sa configuration arrive prochainement.";
-      } else {
-        message.textContent =
-          "Mode en ligne sélectionné. Sa configuration arrive prochainement.";
-      }
-    };
+function showScreen(id){
+  document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+window.goHome=()=>showScreen("home");
+window.showLocal=()=>{
+  showScreen("local");
+  if(playerCount===0){
+    addPlayer("Joueur 1");
+    addPlayer("Joueur 2");
+    addPlayer("Joueur 3");
+  }
+};
+window.showOnline=()=>showScreen("online");
 
-    connectSupabase();
-  </script>
+window.addPlayer=function(name=""){
+  const container=document.getElementById("players");
+  playerCount++;
+  const row=document.createElement("div");
+  row.className="player-row";
+  const input=document.createElement("input");
+  input.type="text";
+  input.maxLength=20;
+  input.placeholder="Nom du joueur "+playerCount;
+  input.value=name;
+  input.className="player-name";
+  const remove=document.createElement("button");
+  remove.className="remove";
+  remove.textContent="✕";
+  remove.type="button";
+  remove.onclick=()=>{
+    row.remove();
+    updatePlayerPlaceholders();
+  };
+  row.append(input,remove);
+  container.appendChild(row);
+};
+
+function updatePlayerPlaceholders(){
+  document.querySelectorAll(".player-name").forEach((input,index)=>{
+    input.placeholder="Nom du joueur "+(index+1);
+  });
+}
+
+window.toggleUniverse=function(){
+  const specific=document.getElementById("specific").checked;
+  document.getElementById("universeSelect").classList.toggle("hidden",!specific);
+};
+
+window.saveLocalSetup=function(){
+  const names=[...document.querySelectorAll(".player-name")]
+    .map(input=>input.value.trim());
+
+  const message=document.getElementById("message");
+  if(names.length<3){
+    message.textContent="Il faut au minimum 3 joueurs.";
+    return;
+  }
+  if(names.some(name=>!name)){
+    message.textContent="Tous les joueurs doivent avoir un pseudonyme.";
+    return;
+  }
+  if(new Set(names.map(n=>n.toLowerCase())).size!==names.length){
+    message.textContent="Chaque joueur doit avoir un pseudonyme différent.";
+    return;
+  }
+
+  const universe=document.querySelector('input[name="universe"]:checked').value;
+  const universeName=universe==="specific"
+    ? document.getElementById("universeName").value
+    : universe==="random" ? "Aléatoire à chaque manche" : "Tous mélangés";
+
+  const white=document.getElementById("mrWhite").checked;
+
+  document.getElementById("summaryContent").innerHTML=`
+    <h3>Joueurs : ${names.length}</h3>
+    <p>${names.map(n=>escapeHTML(n)).join(", ")}</p>
+    <br>
+    <h3>Univers</h3>
+    <p>${escapeHTML(universeName)}</p>
+    <br>
+    <h3>Mr White</h3>
+    <p>${white ? "Activé" : "Désactivé"}</p>
+  `;
+  message.textContent="";
+  showScreen("summary");
+};
+
+function escapeHTML(value){
+  return value.replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+window.openSettings=function(){
+  previousScreen=[...document.querySelectorAll("main section")]
+    .find(s=>!s.classList.contains("hidden"))?.id || "home";
+  showScreen("settingsScreen");
+};
+window.closeSettings=function(){
+  showScreen(previousScreen);
+};
+</script>
 </body>
 </html>
