@@ -5,100 +5,212 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Undercover Manhwa</title>
+
   <style>
-    * { box-sizing: border-box; }
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      min-height: 100vh;
-      background: #090812;
-      color: #eee5ff;
-      font-family: Arial, sans-serif;
-      display: grid;
-      place-items: center;
-      padding: 20px;
+      padding: 0;
     }
-    main {
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: #f4efff;
+      background:
+        radial-gradient(ellipse at 50% 35%, #321451 0%, transparent 55%),
+        linear-gradient(135deg, #080610, #140b20 55%, #080610);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+    }
+
+    .container {
       width: 100%;
-      max-width: 550px;
-      background: #171225;
-      border: 1px solid #67458c;
-      border-radius: 20px;
-      padding: 30px;
+      max-width: 850px;
       text-align: center;
     }
-    h1 { color: #c69aff; }
-    button {
-      background: #7543a6;
-      color: white;
-      border: 0;
-      border-radius: 10px;
-      padding: 13px 22px;
-      cursor: pointer;
-      margin-top: 15px;
+
+    .symbol {
+      font-size: 55px;
+      color: #bd75ff;
+      margin-bottom: 20px;
+      text-shadow: 0 0 25px #a43cff;
     }
-    #status { color: #c7b6dc; }
+
+    h1 {
+      font-size: clamp(35px, 7vw, 65px);
+      letter-spacing: 5px;
+      font-weight: 900;
+      text-shadow: 0 0 25px #9b42e8;
+    }
+
+    .subtitle {
+      margin-top: 15px;
+      color: #c9a9e8;
+      letter-spacing: 4px;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .line {
+      width: 110px;
+      height: 3px;
+      background: #a64aff;
+      margin: 30px auto;
+      box-shadow: 0 0 15px #a64aff;
+    }
+
+    .description {
+      color: #c5b8d2;
+      line-height: 1.7;
+      margin: 0 auto 40px;
+      max-width: 550px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      min-width: 220px;
+      padding: 18px 25px;
+      border: 1px solid #a64aff;
+      border-radius: 8px;
+      background: #241035;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    button:hover {
+      background: #6426a0;
+      box-shadow: 0 0 25px #963be8;
+      transform: translateY(-3px);
+    }
+
+    .status {
+      margin-top: 55px;
+      color: #aaa0b7;
+      font-size: 13px;
+    }
+
+    .status span {
+      color: #d3a2ff;
+    }
+
+    #message {
+      margin-top: 25px;
+      min-height: 25px;
+      color: #d7b4ff;
+    }
+
+    footer {
+      margin-top: 65px;
+      color: #71647e;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
   </style>
 </head>
+
 <body>
-  <main>
-    <h1>UNDERCOVER MANHWA</h1>
-    <p>Dark Fantasy Edition</p>
-    <p id="status">Connexion à Supabase...</p>
-    <button onclick="location.reload()">Réessayer</button>
+  <main class="container">
+
+    <div class="symbol">✦</div>
+
+    <h1>UNDERCOVER</h1>
+    <h1>MANHWA</h1>
+
+    <p class="subtitle">Dark Fantasy Edition</p>
+
+    <div class="line"></div>
+
+    <p class="description">
+      Plonge dans l'univers des manhwas.
+      Découvre ton personnage, protège ton identité
+      et démasque les imposteurs parmi les joueurs.
+    </p>
+
+    <div class="buttons">
+      <button onclick="selectMode('local')">
+        ⚔ JOUER EN LOCAL
+      </button>
+
+      <button onclick="selectMode('online')">
+        ✧ JOUER EN LIGNE
+      </button>
+    </div>
+
+    <p id="message"></p>
+
+    <div class="status">
+      Connexion au serveur :
+      <span id="connection">Vérification...</span>
+    </div>
+
+    <footer>
+      UNDERCOVER MANHWA · DARK FANTASY
+    </footer>
+
   </main>
 
   <script type="module">
     import { createClient } from
-      'https://esm.sh/@supabase/supabase-js@2';
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-    const SUPABASE_URL = 'https://ejmoiedkbtkqldtxkwbo.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_ByZDr70_qsFj6BOEf1UGFg_qfrWMGnb';
-
-    const status = document.getElementById('status');
+    // Remplace ces deux valeurs par celles de ton ancien fichier.
+    const SUPABASE_URL = "https://ejmoiedkbtkqldtxkwbo.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_ByZDr70_qsFj6B0EF1UGFg_qfrwMGn";
 
     const supabase = createClient(
       SUPABASE_URL,
       SUPABASE_KEY
     );
 
-    
-async function testConnection() {
-  try {
-    status.textContent = 'Connexion à Supabase...';
+    async function connectSupabase() {
+      const connection = document.getElementById("connection");
 
-    // Vérifier si une session existe déjà
-    const { data: sessionData, error: sessionError } =
-      await supabase.auth.getSession();
+      try {
+        const { data: sessionData } =
+          await supabase.auth.getSession();
 
-    if (sessionError) throw sessionError;
+        if (!sessionData.session) {
+          const { error } =
+            await supabase.auth.signInAnonymously();
 
-    // Créer une session anonyme si nécessaire
-    if (!sessionData.session) {
-      const { error: authError } =
-        await supabase.auth.signInAnonymously();
+          if (error) throw error;
+        }
 
-      if (authError) throw authError;
+        connection.textContent = "Connecté ✓";
+        connection.style.color = "#8df5b0";
+
+      } catch (error) {
+        console.error("Erreur Supabase :", error);
+        connection.textContent = "Connexion impossible";
+        connection.style.color = "#ff7777";
+      }
     }
 
-    status.textContent = 'Vérification des salons...';
+    window.selectMode = function(mode) {
+      const message = document.getElementById("message");
 
-    // Tester la lecture de la table rooms
-    const { error } = await supabase
-      .from('rooms')
-      .select('id')
-      .limit(1);
+      if (mode === "local") {
+        message.textContent =
+          "Mode local sélectionné. Sa configuration arrive prochainement.";
+      } else {
+        message.textContent =
+          "Mode en ligne sélectionné. Sa configuration arrive prochainement.";
+      }
+    };
 
-    if (error) throw error;
-
-    status.textContent = 'Connexion Supabase réussie !';
-  } catch (error) {
-    status.textContent = 'Erreur de connexion : ' + error.message;
-    console.error(error);
-  }
-}
-
-testConnection();
-
+    connectSupabase();
   </script>
 </body>
 </html>
