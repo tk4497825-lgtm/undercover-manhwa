@@ -144,6 +144,9 @@ footer{text-align:center;color:#70617e;margin-top:65px;font-size:12px}
 
   <p id="message"></p>
   <button class="primary" onclick="saveLocalSetup()">CONTINUER</button>
+  <button class="primary" onclick="startLocalRound()">
+  ⚔ DÉMARRER LA MANCHE
+</button>
   <button class="secondary" style="width:100%;margin-top:12px" onclick="goHome()">Retour à l'accueil</button>
 </section>
 
@@ -159,6 +162,43 @@ footer{text-align:center;color:#70617e;margin-top:65px;font-size:12px}
 </section>
 
 <section id="online" class="hidden">
+  
+<section id="localGame" class="hidden">
+  <h2>MANCHE EN COURS</h2>
+
+  <div class="panel">
+    <h3>Découverte des personnages</h3>
+    <p id="roundStatus">
+      Préparez-vous à découvrir vos informations.
+    </p>
+  </div>
+
+  <div class="panel" id="playerTurn">
+    <h3>Au tour du joueur</h3>
+    <p id="currentPlayerName"></p>
+    <p class="note">
+      Assurez-vous que personne d'autre ne regarde l'écran.
+    </p>
+  </div>
+
+  <button class="primary" id="revealButton"
+    onclick="revealCharacter()">
+    DÉCOUVRIR MES INFORMATIONS
+  </button>
+
+  <button class="secondary" id="nextPlayerButton"
+    style="width:100%;margin-top:12px"
+    onclick="showNextPlayer()">
+    JOUEUR SUIVANT
+  </button>
+
+  <button class="secondary"
+    style="width:100%;margin-top:12px"
+    onclick="goHome()">
+    RETOUR À L'ACCUEIL
+  </button>
+</section>
+
   <h2>MODE EN LIGNE</h2>
   <p class="description">Le mode en ligne sera développé dans une prochaine étape.</p>
   <button class="secondary" onclick="goHome()">Retour à l'accueil</button>
