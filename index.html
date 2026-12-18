@@ -213,6 +213,98 @@ async function connectSupabase(){
 }
 connectSupabase();
 
+// =====================================
+// BASE DE PERSONNAGES - UNDERCOVER MANHWA
+// =====================================
+
+const characters = {
+  "Lookism": [
+    "Daniel Park",
+    "Daniel Park (corps parfait)",
+    "Johan Seong",
+    "Zack Lee",
+    "Vasco",
+    "Eli Jang",
+    "Jake Kim",
+    "Samuel Seo",
+    "Jay Hong",
+    "Jihon Lee",
+    "Gun Park",
+    "Goo Kim",
+    "Shingen Yamazaki",
+    "Gapryeong Kim",
+    "Jinyeong Park",
+    "Tom Lee",
+    "Charles Choi",
+    "Crystal Choi",
+    "Jinrang",
+    "Jagyeon Na",
+    "Yujae Seon",
+    "Manager Kim",
+    "Tae Su Ma",
+    "Sintaro Yamazaki",
+    "Bungo Lee",
+    "Mujin Jin",
+    "Vin Jin",
+    "Pacheon Jo",
+    "Gongseop Ji",
+    "Jiho Park",
+    "Baeko Kwon",
+    "Musashi Sasaki",
+    "La chose",
+    "Woly Hang",
+    "Jerry Kwon",
+    "Sinu Han",
+    "Eugene",
+    "ManDeok",
+    "Alexander Sophia",
+    "Kitae Kim",
+    "Kenzo Yamazaki",
+    "Kenta Magami",
+    "Takuma Arashimaya",
+    "Warren Chae",
+    "Xiaolung",
+    "Darius Hong",
+    "Dalyeong Oh"
+  ],
+
+  "Solo Leveling": [
+    "Sung Jinwoo",
+    "Cha Hae-In",
+    "Yoo Jinho",
+    "Go Gunhee",
+    "Baek Yoonho",
+    "Choi Jong-In",
+    "Igris",
+    "Beru"
+  ],
+
+  "The Beginning After the End": [
+    "Arthur Leywin",
+    "Tessia Eralith",
+    "Sylvie",
+    "Regis",
+    "Elijah Knight",
+    "Nico",
+    "Cecilia",
+    "Virion Eralith"
+  ],
+
+  "Tower of God": [
+    "Twenty-Fifth Baam",
+    "Khun Aguero Agnis",
+    "Rak Wraithraiser",
+    "Rachel",
+    "Androssi Zahard",
+    "Yuri Zahard",
+    "Urek Mazino",
+    "Jinsung Ha"
+  ]
+};
+
+// Pour ajouter un personnage ultérieurement :
+// characters["Lookism"].push("Nom du personnage");
+
 let playerCount=0;
 let previousScreen="home";
 
