@@ -91,78 +91,7 @@ footer{text-align:center;color:#70617e;margin-top:65px;font-size:12px}
   <button class="primary" onclick="showOnline()">✧ JOUER EN LIGNE</button>
 </section>
 
-<section id="local" class="hidden">
-  <h2>PARTIE LOCALE</h2>
-  <p class="description">Configure ta partie avant de commencer.</p>
 
-  <div class="panel">
-    <h3>01 — Joueurs</h3>
-    <div id="players"></div>
-    <button class="add" onclick="addPlayer()">＋ Ajouter un joueur</button>
-    <p class="note">Minimum 3 joueurs pour commencer une partie.</p>
-  </div>
-
-  <div class="panel">
-    <h3>02 — Univers des manhwas</h3>
-
-    <div class="choice">
-      <input type="radio" name="universe" id="specific" value="specific" checked onchange="toggleUniverse()">
-      <label for="specific">Choisir un manhwa précis</label>
-    </div>
-
-    <div id="universeSelect" class="field">
-      <label for="universeName">Manhwa sélectionné</label>
-      <select id="universeName">
-        <option value="Lookism">Lookism</option>
-        <option value="Solo Leveling">Solo Leveling</option>
-        <option value="The Beginning After the End">The Beginning After the End</option>
-        <option value="Tower of God">Tower of God</option>
-        <option value="Autre">Autre (à ajouter ultérieurement)</option>
-      </select>
-    </div>
-
-    <div class="choice">
-      <input type="radio" name="universe" id="random" value="random" onchange="toggleUniverse()">
-      <label for="random">Un univers aléatoire à chaque manche</label>
-    </div>
-
-    <div class="choice">
-      <input type="radio" name="universe" id="mixed" value="mixed" onchange="toggleUniverse()">
-      <label for="mixed">Tous les manhwas mélangés</label>
-    </div>
-    <p class="note">Le nom du manhwa d'origine sera affiché avec le personnage.</p>
-  </div>
-
-  <div class="panel">
-    <h3>03 — Rôles</h3>
-    <div class="choice">
-      <input type="checkbox" id="mrWhite">
-      <label for="mrWhite">Activer le rôle Mr White</label>
-    </div>
-    <p class="note">Si cette option est désactivée, seuls les Civils et les Undercover seront distribués.</p>
-  </div>
-
-  <p id="message"></p>
-  <button class="primary" onclick="saveLocalSetup()">CONTINUER</button>
-  <button class="primary" onclick="startLocalRound()">
-  ⚔ DÉMARRER LA MANCHE
-</button>
-  <button class="secondary" style="width:100%;margin-top:12px" onclick="goHome()">Retour à l'accueil</button>
-</section>
-
-<section id="summary" class="hidden">
-  <h2>CONFIGURATION VALIDÉE</h2>
-  <div class="panel" id="summaryContent"></div>
-  <p class="description">
-    La configuration est prête. La prochaine étape sera la distribution
-    privée des rôles et la découverte des mots.
-  </p>
-  <button class="primary" onclick="showLocal()">Modifier la configuration</button>
-  <button class="secondary" style="width:100%;margin-top:12px" onclick="goHome()">Retour à l'accueil</button>
-</section>
-
-<section id="online" class="hidden">
-  
 <section id="localGame" class="hidden">
   <h2>MANCHE EN COURS</h2>
 
@@ -199,9 +128,14 @@ footer{text-align:center;color:#70617e;margin-top:65px;font-size:12px}
   </button>
 </section>
 
+<section id="online" class="hidden">
   <h2>MODE EN LIGNE</h2>
-  <p class="description">Le mode en ligne sera développé dans une prochaine étape.</p>
-  <button class="secondary" onclick="goHome()">Retour à l'accueil</button>
+  <p class="description">
+    Le mode en ligne sera développé dans une prochaine étape.
+  </p>
+  <button class="secondary" onclick="goHome()">
+    Retour à l'accueil
+  </button>
 </section>
 
 <section id="settingsScreen" class="hidden">
