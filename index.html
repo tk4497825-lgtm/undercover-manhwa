@@ -8,6 +8,7 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
 body{
   min-height:100vh;
   font-family:Arial,sans-serif;
@@ -15,52 +16,146 @@ body{
   background:radial-gradient(ellipse at top,#321451,transparent 60%),#090611;
   padding:25px;
 }
+
 header{
-  display:flex;justify-content:space-between;align-items:center;
-  max-width:1050px;margin:0 auto 65px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  max-width:1050px;
+  margin:0 auto 65px;
 }
+
 .logo{font-weight:900;letter-spacing:2px;color:#d4a3ff}
-button,select,input{
-  font:inherit;
-}
+
+button,select,input{font:inherit}
+
 button{
-  cursor:pointer;border:1px solid #a64aff;border-radius:8px;
-  padding:13px 20px;color:white;background:#29143d;
+  cursor:pointer;
+  border:1px solid #a64aff;
+  border-radius:8px;
+  padding:13px 20px;
+  color:white;
+  background:#29143d;
   transition:.2s;
 }
-button:hover{background:#633096;box-shadow:0 0 16px #873bd0}
+
+button:hover{
+  background:#633096;
+  box-shadow:0 0 16px #873bd0;
+}
+
+button:disabled{opacity:.5;cursor:not-allowed}
+
 .settings{padding:10px 14px}
+
 main{max-width:750px;margin:auto;text-align:center}
+
 h1{font-size:clamp(35px,7vw,60px);letter-spacing:4px}
 h2{font-size:28px;margin-bottom:12px}
-.subtitle{color:#c6a4e5;letter-spacing:3px;margin:15px 0 35px}
-.description{color:#c7bbd2;line-height:1.7;margin-bottom:35px}
+
+.subtitle{
+  color:#c6a4e5;
+  letter-spacing:3px;
+  margin:15px 0 35px;
+}
+
+.description{
+  color:#c7bbd2;
+  line-height:1.7;
+  margin-bottom:35px;
+}
+
 .panel{
-  background:#160e21;border:1px solid #573174;
-  border-radius:14px;padding:25px;margin:20px 0;text-align:left;
+  background:#160e21;
+  border:1px solid #573174;
+  border-radius:14px;
+  padding:25px;
+  margin:20px 0;
+  text-align:left;
   box-shadow:0 8px 35px #0005;
 }
+
 .panel h3{color:#d9b4ff;margin-bottom:18px}
+
 .field{margin:18px 0}
-label{display:block;color:#d7c6e7;margin-bottom:9px}
-input,select{
-  width:100%;padding:13px;border-radius:7px;
-  border:1px solid #65427e;background:#0d0915;color:white;
+
+label{
+  display:block;
+  color:#d7c6e7;
+  margin-bottom:9px;
 }
+
+input,select{
+  width:100%;
+  padding:13px;
+  border-radius:7px;
+  border:1px solid #65427e;
+  background:#0d0915;
+  color:white;
+}
+
 .player-row{display:flex;gap:10px;margin:10px 0}
 .player-row input{flex:1}
-.remove{padding:10px 14px;border-color:#873d55;background:#351322}
+
+.remove{
+  padding:10px 14px;
+  border-color:#873d55;
+  background:#351322;
+}
+
 .add{width:100%;margin-top:10px}
-.primary{background:#672ba0;width:100%;margin-top:15px}
+
+.primary{
+  background:#672ba0;
+  width:100%;
+  margin-top:15px;
+}
+
 .secondary{background:transparent;border-color:#6b587a}
-.choice{display:flex;align-items:center;gap:10px;margin:13px 0}
+
+.choice{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:13px 0;
+}
+
 .choice input{width:auto;accent-color:#a64aff}
 .choice label{margin:0}
-.note{font-size:13px;color:#a99bb6;line-height:1.6;margin-top:12px}
+
+.note{
+  font-size:13px;
+  color:#a99bb6;
+  line-height:1.6;
+  margin-top:12px;
+}
+
 .hidden{display:none!important}
+
 #message{color:#ffaaaa;margin-top:12px;min-height:20px}
-.status{color:#a99bb6;text-align:center;margin-top:35px;font-size:13px}
-footer{text-align:center;color:#70617e;margin-top:65px;font-size:12px}
+
+#secretResult{
+  text-align:center;
+  font-size:22px;
+  line-height:1.7;
+  color:#e4c8ff;
+  overflow-wrap:anywhere;
+}
+
+.status{
+  color:#a99bb6;
+  text-align:center;
+  margin-top:35px;
+  font-size:13px;
+}
+
+footer{
+  text-align:center;
+  color:#70617e;
+  margin-top:65px;
+  font-size:12px;
+}
+
 @media(max-width:500px){
   body{padding:16px}
   header{margin-bottom:45px}
@@ -79,18 +174,128 @@ footer{text-align:center;color:#70617e;margin-top:65px;font-size:12px}
 
 <main>
 
+<!-- ACCUEIL -->
+
 <section id="home">
   <h1>UNDERCOVER<br>MANHWA</h1>
   <p class="subtitle">DARK FANTASY EDITION</p>
+
   <p class="description">
     Plonge dans l'univers des manhwas.
     Découvre ton personnage, protège ton identité
     et démasque les imposteurs.
   </p>
+
   <button class="primary" onclick="showLocal()">⚔ JOUER EN LOCAL</button>
   <button class="primary" onclick="showOnline()">✧ JOUER EN LIGNE</button>
 </section>
 
+
+<!-- CONFIGURATION LOCALE -->
+
+<section id="local" class="hidden">
+  <h2>CONFIGURATION LOCALE</h2>
+
+  <div class="panel">
+    <h3>Joueurs</h3>
+
+    <div id="players"></div>
+
+    <button class="add" onclick="addPlayer()">
+      + Ajouter un joueur
+    </button>
+
+    <p class="note">Minimum 3 joueurs. Chaque joueur doit avoir un pseudonyme différent.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Univers des manhwas</h3>
+
+    <div class="choice">
+      <input type="radio" name="universe" id="specific"
+        value="specific" checked onchange="toggleUniverse()">
+      <label for="specific">Choisir un manhwa précis</label>
+    </div>
+
+    <div class="field" id="universeSelect">
+      <label for="universeName">Manhwa sélectionné</label>
+      <select id="universeName">
+        <option value="Lookism">Lookism</option>
+        <option value="Solo Leveling">Solo Leveling</option>
+        <option value="The Beginning After the End">The Beginning After the End</option>
+        <option value="Tower of God">Tower of God</option>
+      </select>
+    </div>
+
+    <div class="choice">
+      <input type="radio" name="universe" id="random"
+        value="random" onchange="toggleUniverse()">
+      <label for="random">Univers aléatoire à chaque manche</label>
+    </div>
+
+    <div class="choice">
+      <input type="radio" name="universe" id="mixed"
+        value="mixed" onchange="toggleUniverse()">
+      <label for="mixed">Tous les manhwas mélangés</label>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Rôle bonus</h3>
+
+    <div class="choice">
+      <input type="checkbox" id="mrWhite" checked>
+      <label for="mrWhite">Activer Mr White</label>
+    </div>
+
+    <p class="note">
+      Si Mr White est activé, un joueur sera choisi au hasard
+      pour recevoir ce rôle bonus.
+    </p>
+  </div>
+
+  <p id="message"></p>
+
+  <button class="primary" onclick="saveLocalSetup()">
+    VALIDER LA CONFIGURATION
+  </button>
+
+  <button class="secondary" style="width:100%;margin-top:12px"
+    onclick="goHome()">
+    Retour à l'accueil
+  </button>
+</section>
+
+
+<!-- RÉSUMÉ -->
+
+<section id="summary" class="hidden">
+  <h2>CONFIGURATION VALIDÉE</h2>
+
+  <div class="panel" id="summaryContent"></div>
+
+  <p class="description">
+    La configuration est prête. Chaque joueur découvrira
+    ses informations individuellement.
+  </p>
+
+  <button class="primary" onclick="startLocalRound()">
+    ⚔ DÉMARRER LA MANCHE
+  </button>
+
+  <button class="secondary" style="width:100%;margin-top:12px"
+    onclick="showLocal()">
+    Modifier la configuration
+  </button>
+
+  <button class="secondary" style="width:100%;margin-top:12px"
+    onclick="goHome()">
+    Retour à l'accueil
+  </button>
+</section>
+
+
+<!-- MANCHE LOCALE -->
 
 <section id="localGame" class="hidden">
   <h2>MANCHE EN COURS</h2>
@@ -110,15 +315,25 @@ footer{text-align:center;color:#70617e;margin-top:65px;font-size:12px}
     </p>
   </div>
 
+  <div class="panel hidden" id="secretPanel">
+    <h3>TES INFORMATIONS</h3>
+    <p id="secretResult"></p>
+  </div>
+
   <button class="primary" id="revealButton"
     onclick="revealCharacter()">
     DÉCOUVRIR MES INFORMATIONS
   </button>
 
-  <button class="secondary" id="nextPlayerButton"
+  <button class="secondary hidden" id="nextPlayerButton"
     style="width:100%;margin-top:12px"
     onclick="showNextPlayer()">
     JOUEUR SUIVANT
+  </button>
+
+  <button class="primary hidden" id="restartRoundButton"
+    onclick="startLocalRound()">
+    ⚔ COMMENCER UNE NOUVELLE MANCHE
   </button>
 
   <button class="secondary"
@@ -128,27 +343,43 @@ footer{text-align:center;color:#70617e;margin-top:65px;font-size:12px}
   </button>
 </section>
 
+
+<!-- MODE EN LIGNE -->
+
 <section id="online" class="hidden">
   <h2>MODE EN LIGNE</h2>
+
   <p class="description">
     Le mode en ligne sera développé dans une prochaine étape.
   </p>
+
   <button class="secondary" onclick="goHome()">
     Retour à l'accueil
   </button>
 </section>
 
+
+<!-- PARAMÈTRES -->
+
 <section id="settingsScreen" class="hidden">
   <h2>PARAMÈTRES</h2>
+
   <div class="panel">
     <h3>Paramètres de la partie</h3>
+
     <p class="description">
-      La fonction permettant de revoir ton propre mot sera disponible
-      pendant une manche, dans les deux modes de jeu.
+      La fonction permettant de revoir ton propre mot sera
+      disponible pendant une manche, dans les deux modes de jeu.
     </p>
-    <p class="note">Elle ne montrera jamais les mots des autres joueurs.</p>
+
+    <p class="note">
+      Elle ne montrera jamais les mots des autres joueurs.
+    </p>
   </div>
-  <button class="secondary" onclick="closeSettings()">Retour</button>
+
+  <button class="secondary" onclick="closeSettings()">
+    Retour
+  </button>
 </section>
 
 </main>
@@ -159,39 +390,47 @@ footer{text-align:center;color:#70617e;margin-top:65px;font-size:12px}
 
 <footer>UNDERCOVER MANHWA · DARK FANTASY</footer>
 
+
 <script type="module">
+
 import { createClient } from
 "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-// Remets ici tes deux valeurs Supabase actuelles.
+// CONNEXION SUPABASE
+
 const SUPABASE_URL = "https://ejmoiedkbtkqldtxkwbo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ByZDr70_qsFj6B0EF1UGFg_qfrwMGnb";
 
-const supabase = createClient(SUPABASE_URL,SUPABASE_KEY);
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 async function connectSupabase(){
-  const status=document.getElementById("connection");
+  const status = document.getElementById("connection");
+
   try{
-    const {data}=await supabase.auth.getSession();
+    const {data} = await supabase.auth.getSession();
+
     if(!data.session){
-      const {error}=await supabase.auth.signInAnonymously();
+      const {error} = await supabase.auth.signInAnonymously();
       if(error) throw error;
     }
-    status.textContent="Connecté ✓";
-    status.style.color="#8df5b0";
+
+    status.textContent = "Connecté ✓";
+    status.style.color = "#8df5b0";
+
   }catch(error){
     console.error(error);
-    status.textContent="Connexion impossible";
-    status.style.color="#ff7777";
+    status.textContent = "Connexion impossible";
+    status.style.color = "#ff7777";
   }
 }
+
 connectSupabase();
 
-// =====================================
-// BASE DE PERSONNAGES - UNDERCOVER MANHWA
-// =====================================
+
+// BASE DE PERSONNAGES
 
 const characters = {
+
   "Lookism": [
     "Daniel Park",
     "Daniel Park (corps parfait)",
@@ -274,116 +513,404 @@ const characters = {
     "Urek Mazino",
     "Jinsung Ha"
   ]
+
 };
 
 // Pour ajouter un personnage ultérieurement :
 // characters["Lookism"].push("Nom du personnage");
 
-let playerCount=0;
-let previousScreen="home";
+
+// VARIABLES DE PARTIE
+
+let playerCount = 0;
+let previousScreen = "home";
+
+let localPlayers = [];
+let localUniverseMode = "specific";
+let localSelectedUniverse = "Lookism";
+let localMrWhiteEnabled = true;
+
+let assignments = [];
+let currentPlayerIndex = 0;
+let revealed = false;
+
+
+// NAVIGATION
 
 function showScreen(id){
-  document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+  document.querySelectorAll("main section").forEach(section=>{
+    section.classList.add("hidden");
+  });
+
   document.getElementById(id).classList.remove("hidden");
 }
-window.goHome=()=>showScreen("home");
-window.showLocal=()=>{
+
+window.goHome = ()=>showScreen("home");
+
+window.showLocal = ()=>{
   showScreen("local");
-  if(playerCount===0){
+
+  if(playerCount === 0){
     addPlayer("Joueur 1");
     addPlayer("Joueur 2");
     addPlayer("Joueur 3");
   }
 };
-window.showOnline=()=>showScreen("online");
 
-window.addPlayer=function(name=""){
-  const container=document.getElementById("players");
+window.showOnline = ()=>showScreen("online");
+
+
+// GESTION DES JOUEURS
+
+window.addPlayer = function(name = ""){
+  const container = document.getElementById("players");
+
   playerCount++;
-  const row=document.createElement("div");
-  row.className="player-row";
-  const input=document.createElement("input");
-  input.type="text";
-  input.maxLength=20;
-  input.placeholder="Nom du joueur "+playerCount;
-  input.value=name;
-  input.className="player-name";
-  const remove=document.createElement("button");
-  remove.className="remove";
-  remove.textContent="✕";
-  remove.type="button";
-  remove.onclick=()=>{
+
+  const row = document.createElement("div");
+  row.className = "player-row";
+
+  const input = document.createElement("input");
+  input.type = "text";
+  input.maxLength = 20;
+  input.placeholder = "Nom du joueur " + playerCount;
+  input.value = name;
+  input.className = "player-name";
+
+  const remove = document.createElement("button");
+  remove.className = "remove";
+  remove.textContent = "✕";
+  remove.type = "button";
+
+  remove.onclick = ()=>{
     row.remove();
+    playerCount--;
     updatePlayerPlaceholders();
   };
-  row.append(input,remove);
+
+  row.append(input, remove);
   container.appendChild(row);
 };
 
 function updatePlayerPlaceholders(){
   document.querySelectorAll(".player-name").forEach((input,index)=>{
-    input.placeholder="Nom du joueur "+(index+1);
+    input.placeholder = "Nom du joueur " + (index + 1);
   });
 }
 
-window.toggleUniverse=function(){
-  const specific=document.getElementById("specific").checked;
-  document.getElementById("universeSelect").classList.toggle("hidden",!specific);
+
+// CHOIX DE L'UNIVERS
+
+window.toggleUniverse = function(){
+  const specific = document.getElementById("specific").checked;
+
+  document.getElementById("universeSelect")
+    .classList.toggle("hidden", !specific);
 };
 
-window.saveLocalSetup=function(){
-  const names=[...document.querySelectorAll(".player-name")]
+
+// VALIDATION DE LA CONFIGURATION
+
+window.saveLocalSetup = function(){
+
+  const names = [...document.querySelectorAll(".player-name")]
     .map(input=>input.value.trim());
 
-  const message=document.getElementById("message");
-  if(names.length<3){
-    message.textContent="Il faut au minimum 3 joueurs.";
+  const message = document.getElementById("message");
+
+  if(names.length < 3){
+    message.textContent = "Il faut au minimum 3 joueurs.";
     return;
   }
+
   if(names.some(name=>!name)){
-    message.textContent="Tous les joueurs doivent avoir un pseudonyme.";
-    return;
-  }
-  if(new Set(names.map(n=>n.toLowerCase())).size!==names.length){
-    message.textContent="Chaque joueur doit avoir un pseudonyme différent.";
+    message.textContent = "Tous les joueurs doivent avoir un pseudonyme.";
     return;
   }
 
-  const universe=document.querySelector('input[name="universe"]:checked').value;
-  const universeName=universe==="specific"
-    ? document.getElementById("universeName").value
-    : universe==="random" ? "Aléatoire à chaque manche" : "Tous mélangés";
+  if(new Set(names.map(name=>name.toLowerCase())).size !== names.length){
+    message.textContent = "Chaque joueur doit avoir un pseudonyme différent.";
+    return;
+  }
 
-  const white=document.getElementById("mrWhite").checked;
+  const selectedMode = document.querySelector(
+    'input[name="universe"]:checked'
+  );
 
-  document.getElementById("summaryContent").innerHTML=`
+  if(!selectedMode){
+    message.textContent = "Choisis un mode d'univers.";
+    return;
+  }
+
+  localPlayers = names;
+  localUniverseMode = selectedMode.value;
+  localSelectedUniverse = document.getElementById("universeName").value;
+  localMrWhiteEnabled = document.getElementById("mrWhite").checked;
+
+  const universeName =
+    localUniverseMode === "specific"
+      ? localSelectedUniverse
+      : localUniverseMode === "random"
+        ? "Aléatoire à chaque manche"
+        : "Tous mélangés";
+
+  document.getElementById("summaryContent").innerHTML = `
     <h3>Joueurs : ${names.length}</h3>
-    <p>${names.map(n=>escapeHTML(n)).join(", ")}</p>
+    <p>${names.map(name=>escapeHTML(name)).join(", ")}</p>
     <br>
     <h3>Univers</h3>
     <p>${escapeHTML(universeName)}</p>
     <br>
     <h3>Mr White</h3>
-    <p>${white ? "Activé" : "Désactivé"}</p>
+    <p>${localMrWhiteEnabled ? "Activé" : "Désactivé"}</p>
   `;
-  message.textContent="";
+
+  message.textContent = "";
   showScreen("summary");
 };
 
+
+// PROTECTION DU TEXTE HTML
+
 function escapeHTML(value){
-  return value.replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  return value.replace(/[&<>"']/g, char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   })[char]);
 }
 
-window.openSettings=function(){
-  previousScreen=[...document.querySelectorAll("main section")]
-    .find(s=>!s.classList.contains("hidden"))?.id || "home";
+
+// TIRAGE ALÉATOIRE
+
+function randomItem(array){
+  return array[Math.floor(Math.random() * array.length)];
+}
+
+function getRandomUniverse(){
+  const universes = Object.keys(characters);
+  return randomItem(universes);
+}
+
+function getCharacter(universe){
+  const list = characters[universe];
+
+  if(!list || list.length === 0){
+    throw new Error("Aucun personnage disponible dans cet univers.");
+  }
+
+  return randomItem(list);
+}
+
+
+// DÉMARRAGE D'UNE MANCHE LOCALE
+
+window.startLocalRound = function(){
+
+  if(localPlayers.length < 3){
+    alert("Il faut au minimum 3 joueurs.");
+    showScreen("local");
+    return;
+  }
+
+  let civilianUniverse;
+
+  if(localUniverseMode === "specific"){
+    civilianUniverse = localSelectedUniverse;
+  }else{
+    civilianUniverse = getRandomUniverse();
+  }
+
+  const civilianCharacter = getCharacter(civilianUniverse);
+
+  let undercoverUniverse = civilianUniverse;
+
+  if(localUniverseMode !== "specific"){
+    const otherUniverses = Object.keys(characters)
+      .filter(universe=>universe !== civilianUniverse);
+
+    if(otherUniverses.length > 0){
+      undercoverUniverse = randomItem(otherUniverses);
+    }
+  }
+
+  let undercoverCharacter;
+
+  if(undercoverUniverse === civilianUniverse){
+    const alternatives = characters[civilianUniverse]
+      .filter(name=>name !== civilianCharacter);
+
+    if(alternatives.length === 0){
+      alert("Il faut au moins deux personnages dans cet univers.");
+      return;
+    }
+
+    undercoverCharacter = randomItem(alternatives);
+  }else{
+    undercoverCharacter = getCharacter(undercoverUniverse);
+  }
+
+  // Création des joueurs et attribution des informations.
+
+  assignments = localPlayers.map(name=>({
+    name,
+    role:"civil",
+    character:civilianCharacter,
+    universe:civilianUniverse
+  }));
+
+  // Un seul Undercover.
+
+  const undercoverIndex = Math.floor(Math.random() * assignments.length);
+
+  assignments[undercoverIndex] = {
+    name:localPlayers[undercoverIndex],
+    role:"undercover",
+    character:undercoverCharacter,
+    universe:undercoverUniverse
+  };
+
+  // Mr White est facultatif.
+  // Il ne peut pas être le même joueur que l'Undercover.
+
+  if(localMrWhiteEnabled){
+
+    const possibleWhitePlayers = assignments
+      .map((player,index)=>index)
+      .filter(index=>index !== undercoverIndex);
+
+    const whiteIndex = randomItem(possibleWhitePlayers);
+
+    assignments[whiteIndex] = {
+      name:localPlayers[whiteIndex],
+      role:"mr_white",
+      character:null,
+      universe:null
+    };
+  }
+
+  // Mélange de l'ordre de découverte.
+
+  assignments.sort(()=>Math.random() - 0.5);
+
+  currentPlayerIndex = 0;
+  revealed = false;
+
+  document.getElementById("secretPanel").classList.add("hidden");
+  document.getElementById("restartRoundButton").classList.add("hidden");
+  document.getElementById("playerTurn").classList.remove("hidden");
+  document.getElementById("revealButton").classList.remove("hidden");
+  document.getElementById("nextPlayerButton").classList.add("hidden");
+
+  document.getElementById("roundStatus").textContent =
+    "Les joueurs vont découvrir leurs informations individuellement.";
+
+  showCurrentPlayer();
+  showScreen("localGame");
+};
+
+
+// AFFICHAGE DU JOUEUR ACTUEL
+
+function showCurrentPlayer(){
+
+  const player = assignments[currentPlayerIndex];
+
+  document.getElementById("currentPlayerName").textContent =
+    player.name;
+
+  document.getElementById("secretPanel").classList.add("hidden");
+
+  document.getElementById("revealButton").classList.remove("hidden");
+  document.getElementById("nextPlayerButton").classList.add("hidden");
+
+  revealed = false;
+}
+
+
+// DÉCOUVERTE PRIVÉE
+
+window.revealCharacter = function(){
+
+  if(revealed) return;
+
+  const player = assignments[currentPlayerIndex];
+
+  const result = document.getElementById("secretResult");
+
+  if(player.role === "mr_white"){
+
+    result.textContent = "✦ TU ES MR WHITE ✦";
+
+  }else{
+
+    result.innerHTML = `
+      <strong>${escapeHTML(player.character)}</strong>
+      <br>
+      <span style="font-size:16px">
+        Univers : ${escapeHTML(player.universe)}
+      </span>
+    `;
+
+  }
+
+  document.getElementById("secretPanel").classList.remove("hidden");
+
+  document.getElementById("revealButton").classList.add("hidden");
+  document.getElementById("nextPlayerButton").classList.remove("hidden");
+
+  revealed = true;
+};
+
+
+// JOUEUR SUIVANT
+
+window.showNextPlayer = function(){
+
+  if(!revealed) return;
+
+  currentPlayerIndex++;
+
+  if(currentPlayerIndex >= assignments.length){
+
+    document.getElementById("playerTurn").classList.add("hidden");
+    document.getElementById("secretPanel").classList.add("hidden");
+
+    document.getElementById("revealButton").classList.add("hidden");
+    document.getElementById("nextPlayerButton").classList.add("hidden");
+
+    document.getElementById("roundStatus").textContent =
+      "Tous les joueurs ont découvert leurs informations. La manche peut commencer !";
+
+    document.getElementById("restartRoundButton").classList.remove("hidden");
+
+    return;
+  }
+
+  document.getElementById("roundStatus").textContent =
+    "Passage au joueur suivant. Ne regardez pas les informations des autres.";
+
+  showCurrentPlayer();
+};
+
+
+// PARAMÈTRES
+
+window.openSettings = function(){
+
+  previousScreen = [...document.querySelectorAll("main section")]
+    .find(section=>!section.classList.contains("hidden"))?.id || "home";
+
   showScreen("settingsScreen");
 };
-window.closeSettings=function(){
+
+window.closeSettings = function(){
   showScreen(previousScreen);
 };
+
 </script>
+
 </body>
 </html>
